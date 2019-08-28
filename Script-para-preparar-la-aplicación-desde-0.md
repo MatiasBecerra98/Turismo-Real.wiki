@@ -15,7 +15,7 @@ pegar script
 #!/bin/bash
 
 #set development
-bin/rails db:environment:set RAILS_ENV=development
+bin/rails db:environment:set RAILS_ENV=production
 
 # drop and create database for tables
 rake db:drop
@@ -57,27 +57,14 @@ bundle install
 # install devise
 rails generate devise:install
 
-# install active admin
-rails g active_admin:install
-echo  "# Active admin line"
-rake db:migrate
-
 #base scafolds
 rails g scaffold Appartment nightly_fee:integer -f
 
-rails generate active_admin:resource Appartment
-
 rails g scaffold Janitor name:string -f
-
-rails generate active_admin:resource Janitor
 
 rails g scaffold Supply name:string cost:integer -f
 
-rails generate active_admin:resource Supply
-
 rails g scaffold Profile name:string -f
-
-rails generate active_admin:resource Profile
 
 # generate model for devise
 rails generate devise User profile:references
@@ -86,23 +73,13 @@ rails generate devise User profile:references
 # scaffolds
 rails g scaffold AppartmentQuality appartment:references cable:boolean conditioned_air:boolean internet:boolean calefaction:boolean -f
 
-rails generate active_admin:resource AppartmentQuality
-
 rails g scaffold CleaningEvent appartment:references time_of_event:datetime janitor:references reminder_sent:boolean -f
-
-rails generate active_admin:resource CleaningEvent
 
 rails g scaffold SupplyMovement supply:references appartment:references movement:integer -f
 
 rails g scaffold Reservation user:references appartment:references starting_date:date ending_date:date total_cost:integer paid:boolean -f
 
-rails generate active_admin:resource Reservation
-
 rails g scaffold ExtraService reservation:references name:string -f
-
-rails generate active_admin:resource ExtraService
-
-rails generate active_admin:resource User
 
 
 # run schema migrations
@@ -113,6 +90,23 @@ rails g devise:views
 
 # run seed
 rake db:seed
+
+# install active admin
+rails g active_admin:install
+echo  "# Active admin line"
+rake db:migrate
+
+rails generate active_admin:resource Appartment
+rails generate active_admin:resource Janitor
+rails generate active_admin:resource Supply
+rails generate active_admin:resource Profile
+rails generate active_admin:resource AppartmentQuality
+rails generate active_admin:resource CleaningEvent
+rails generate active_admin:resource Reservation
+rails generate active_admin:resource ExtraService
+rails generate active_admin:resource User
+
+# scaffolds from active admin
 
 # server up
 rails s
